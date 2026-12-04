@@ -8,7 +8,7 @@ follow-ups and response rates.
 
 I built it for my own new-grad job search: I kept losing track of where I'd applied and when to follow up.
 
-**Live demo:** _add your Render URL here_ · **API docs:** `<live URL>/swagger-ui.html`
+**Live demo:** https://jobtrail-otpk.onrender.com · **API docs:** https://jobtrail-otpk.onrender.com/swagger-ui.html
 
 > The demo runs on a free server that sleeps after 15 minutes without visitors,
 > so the first page load can take up to a minute.
