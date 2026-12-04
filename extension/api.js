@@ -1,7 +1,8 @@
 // Shared by the popup, the options page and the background worker.
 // Settings live in chrome.storage.local: { apiBase, token }.
 
-var DEFAULT_API_BASE = 'http://localhost:8080';
+// The live server. While developing locally, change it in the extension's Options page to http://localhost:8080.
+var DEFAULT_API_BASE = 'https://jobtrail-otpk.onrender.com';
 
 async function getSettings() {
   const { apiBase, token } = await chrome.storage.local.get(['apiBase', 'token']);
