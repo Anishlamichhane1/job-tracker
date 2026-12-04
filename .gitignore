@@ -1,0 +1,15 @@
+# Build output
+target/
+
+# Extension dependencies
+extension/node_modules/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local secrets - never commit these
+.env
+*.env
