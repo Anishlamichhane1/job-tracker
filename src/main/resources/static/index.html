@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTrail · Job application tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== Login / register (shown when there's no token) ===== -->
+  <main id="auth-view" class="auth" hidden>
+    <div class="card auth-card">
+      <h1 class="logo">Job<span>Trail</span></h1>
+      <p class="muted">Track every application, follow-up and reply in one place.</p>
+      <form id="auth-form">
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
+        <label>Password <input type="password" name="password" required minlength="8" autocomplete="current-password"></label>
+        <p id="auth-error" class="error" role="alert"></p>
+        <button type="submit" class="primary" id="auth-submit">Log in</button>
+      </form>
+      <p class="muted small">
+        <span id="auth-switch-text">New here?</span>
+        <button type="button" class="link" id="auth-switch">Create an account</button>
+      </p>
+      <p class="muted small">The free server sleeps when idle, so the first request can take up to a minute.</p>
+    </div>
+  </main>
+
+  <!-- ===== Dashboard (shown when logged in) ===== -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <h1 class="logo">Job<span>Trail</span></h1>
+      <div class="topbar-right">
+        <span id="user-email" class="muted"></span>
+        <a href="/swagger-ui.html" target="_blank" rel="noopener" class="muted small">API docs</a>
+        <button type="button" id="export-btn">Export CSV</button>
+        <button type="button" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats" id="stats-cards" aria-label="Summary"></section>
+
+      <section class="grid-2">
+        <div class="card">
+          <h2>Applications per week</h2>
+          <div id="week-chart" class="bars"></div>
+        </div>
+        <div class="card">
+          <h2>Response rate by source</h2>
+          <div id="source-chart" class="hbars"></div>
+        </div>
+      </section>
+
+      <section class="card" id="followups-card" hidden>
+        <h2>Follow-ups due</h2>
+        <ul id="followups" class="followups"></ul>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>Applications</h2>
+          <div class="toolbar-right">
+            <input type="search" id="search" placeholder="Search company, title, notes…" aria-label="Search">
+            <select id="status-filter" aria-label="Filter by status">
+              <option value="">All statuses</option>
+            </select>
+            <button type="button" class="primary" id="add-btn">+ Add</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th><th>Title</th><th>Location</th><th>Source</th>
+                <th>Status</th><th>Applied</th><th>Follow up</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="muted center" hidden>No applications yet. Click “+ Add” or use the Chrome extension.</p>
+        <div class="pager">
+          <button type="button" id="prev-page">‹ Prev</button>
+          <span id="page-info" class="muted"></span>
+          <button type="button" id="next-page">Next ›</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Add / edit form ===== -->
+  <dialog id="edit-dialog">
+    <form id="edit-form" method="dialog">
+      <h2 id="edit-title">Add application</h2>
+      <div class="form-grid">
+        <label>Company* <input name="company" required maxlength="200"></label>
+        <label>Job title* <input name="title" required maxlength="200"></label>
+        <label>Location <input name="location" maxlength="200"></label>
+        <label>Salary <input name="salary" maxlength="100" placeholder="$80k–$95k"></label>
+        <label class="span-2">Posting URL <input name="url" type="url" maxlength="2048"></label>
+        <label>Source <select name="source"></select></label>
+        <label>Status <select name="status"></select></label>
+        <label>Applied on <input name="appliedOn" type="date"></label>
+        <label>Follow up on <input name="followUpOn" type="date"></label>
+        <label class="span-2">Notes <textarea name="notes" rows="3" maxlength="10000"></textarea></label>
+      </div>
+      <p id="edit-error" class="error" role="alert"></p>
+      <div id="history" class="history"></div>
+      <div class="dialog-actions">
+        <button type="button" id="delete-btn" class="danger" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-btn">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

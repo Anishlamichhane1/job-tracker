@@ -1,0 +1,20 @@
+# Render "Blueprint": lets Render create the web service from this file.
+# Secrets are NOT stored here: "sync: false" means Render asks you to type them in.
+services:
+  - type: web
+    name: jobtrail
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_TIME_ZONE
+        value: America/Chicago

@@ -1,0 +1,37 @@
+# Run everything locally with one command:  docker compose up --build
+# Then open http://localhost:8080
+#
+# Just the database (for running the app or tests from your IDE):  docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: jobtrail
+      POSTGRES_PASSWORD: jobtrail
+      POSTGRES_DB: jobtrail
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Also creates the jobtrail_test database that the tests use.
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtrail"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/jobtrail
+      SPRING_DATASOURCE_USERNAME: jobtrail
+      SPRING_DATASOURCE_PASSWORD: jobtrail
+      JWT_SECRET: local-docker-secret-change-me-0123456789
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

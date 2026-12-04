@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JobTrail settings</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>body { width: auto; max-width: 480px; margin: 24px auto; } input { margin-bottom: 8px; }</style>
+</head>
+<body>
+  <h2 class="logo">Job<span>Trail</span> settings</h2>
+  <form id="options-form">
+    <label>Server address
+      <input type="url" name="apiBase" placeholder="http://localhost:8080" required>
+    </label>
+    <p class="muted small">Use <code>http://localhost:8080</code> while developing, or your live address,
+      for example <code>https://jobtrail-xxxx.onrender.com</code>.</p>
+    <button type="submit" class="primary">Save</button>
+  </form>
+  <p id="message" role="status"></p>
+  <script src="api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

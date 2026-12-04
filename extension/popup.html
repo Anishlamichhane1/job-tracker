@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong class="logo">Job<span>Trail</span></strong>
+    <a href="#" id="open-dashboard" class="small">Dashboard ↗</a>
+  </header>
+
+  <!-- Shown when not logged in -->
+  <form id="login-view" hidden>
+    <p class="muted">Log in to your JobTrail account.</p>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit" class="primary">Log in</button>
+    <p class="muted small">No account? Create one on the <a href="#" class="dashboard-link">dashboard</a>.
+      Server address can be changed in <a href="#" class="options-link">settings</a>.</p>
+  </form>
+
+  <!-- Shown when logged in -->
+  <form id="save-view" hidden>
+    <p id="scrape-note" class="muted small"></p>
+    <label>Company* <input name="company" required maxlength="200"></label>
+    <label>Job title* <input name="title" required maxlength="200"></label>
+    <div class="row">
+      <label>Location <input name="location" maxlength="200"></label>
+      <label>Salary <input name="salary" maxlength="100"></label>
+    </div>
+    <div class="row">
+      <label>Source <select name="source"></select></label>
+      <label>Status
+        <select name="status">
+          <option value="SAVED">Saved (not applied yet)</option>
+          <option value="APPLIED">Applied today</option>
+        </select>
+      </label>
+    </div>
+    <label>Notes <textarea name="notes" rows="2" maxlength="10000"></textarea></label>
+    <input type="hidden" name="url">
+    <button type="submit" class="primary" id="save-btn">Save this job</button>
+    <p class="small right"><a href="#" id="logout">Log out</a></p>
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <script src="api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
