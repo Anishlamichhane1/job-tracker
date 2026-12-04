@@ -20,11 +20,14 @@ public class AuthService {
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    /** A real BCrypt hash of a random value, used when the email doesn't exist (see login). */
+    private final String dummyHash;
 
     public AuthService(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.dummyHash = passwordEncoder.encode(java.util.UUID.randomUUID().toString());
     }
 
     @Transactional
@@ -40,11 +43,14 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
-        User user = users.findByEmail(normalize(request.email()))
-                .filter(u -> passwordEncoder.matches(request.password(), u.getPasswordHash()))
-                // Same message for "no such email" and "wrong password",
-                // so attackers can't use login to find out who has an account.
-                .orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
+        User user = users.findByEmail(normalize(request.email())).orElse(null);
+        // Always run one BCrypt check, even for an unknown email, so both cases take the same time.
+        // Together with the identical error message, attackers can't use login to find out who has an account.
+        String hash = user != null ? user.getPasswordHash() : dummyHash;
+        boolean passwordOk = passwordEncoder.matches(request.password(), hash);
+        if (user == null || !passwordOk) {
+            throw new BadCredentialsException("Invalid email or password");
+        }
         return new AuthResponse(jwtService.createToken(user), UserDto.from(user));
     }
 
